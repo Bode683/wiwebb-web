@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <title>Cloud Hotspot WiFi Manager</title>
+    <meta name="description" content="Professional WiFi hotspot management platform for businesses and enterprises" />
+    <meta name="keywords" content="wifi management, hotspot, network management, authentication, billing" />
+    <meta name="author" content="Wiweeb" />
+    <link rel="icon" type="image/png" href="/wiweeb_logo_color.png" />
+    <script>
+      // Prevent FOUC by applying theme before React loads
+      (function() {
+        const savedTheme = localStorage.getItem('theme');
+        const isDark = savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        if (isDark) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    </body>
+</html>

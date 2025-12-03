@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+
+@theme {
+  /* Use OKLCH tokens directly and color-mix for opacity */
+  --gradient-primary: linear-gradient(
+    135deg,
+    var(--color-primary) 0%,
+    color-mix(in oklch, var(--color-primary) 80%, transparent) 100%
+  );
+  --gradient-secondary: linear-gradient(
+    135deg,
+    var(--color-secondary) 0%,
+    color-mix(in oklch, var(--color-secondary) 60%, transparent) 100%
+  );
+  --shadow-elevated: 0 10px 25px -5px rgb(0 0 0 / 0.1), 0 4px 6px -2px rgb(0 0 0 / 0.05);
+  --shadow-card: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -1px rgb(0 0 0 / 0.06);
+  --color-foreground: hsl(210 10% 23%);
+  --color-background: hsl(0 0% 100%);
+  --color-primary: oklch(57% 0.22 250);
+  --color-secondary: oklch(60% 0.15 50);
+  /* Explicit tokens for utilities used */
+  --color-accent: oklch(72% 0.12 25);
+  --color-border: hsl(210 16% 90%);
+  --color-primary-foreground: hsl(0 0% 100%);
+  --color-secondary-foreground: hsl(210 10% 20%);
+  /* Sizing tokens */
+  --radius-xs: 0.25rem;
+  --blur-xs: 2px;
+  /* Add any color / theme tokens you rely on as CSS variables */
+}
+
+@layer base {
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    background-image:
+      radial-gradient(at 40% 20%, color-mix(in oklch, var(--color-primary) 3%, transparent) 0px, transparent 50%),
+      radial-gradient(at 80% 0%, color-mix(in oklch, var(--color-secondary) 3%, transparent) 0px, transparent 50%),
+      radial-gradient(at 0% 50%, color-mix(in oklch, var(--color-accent) 3%, transparent) 0px, transparent 50%);
+  }
+
+  .glass-effect {
+    /* Keep as a regular CSS utility alias if used in markup */
+    @apply backdrop-blur-[var(--blur-xs)] bg-background/80 border border-border/50;
+  }
+
+  .gradient-border {
+    position: relative;
+    background:
+      linear-gradient(var(--color-background), var(--color-background)) padding-box,
+      var(--gradient-primary) border-box;
+    border: 1px solid transparent;
+  }
+
+  .shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .shimmer::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    left: -100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in oklch, var(--color-primary) 10%, transparent),
+      transparent
+    );
+    animation: shimmer 2s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
+  }
+
+  .floating {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+}
+
+@layer components {
+  .card-enhanced {
+    /* Inline utilities instead of applying a custom class to satisfy Tailwind v4 */
+    @apply backdrop-blur-[var(--blur-xs)] bg-background/80 border border-border/50 rounded-[var(--radius-xs)] shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-elevated)] transition-all duration-300;
+  }
+
+  .button-gradient {
+    @apply bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary/70 text-primary-foreground;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent;
+  }
+}
