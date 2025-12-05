@@ -43,7 +43,6 @@ X_FRAME_OPTIONS = "SAMEORIGIN"
 INSTALLED_APPS = [
     "backend",
     "api.apps.ApiConfig",
-    "payments",
     "djstripe",
     "payment_gateway.apps.PaymentsGatewayConfig",
     "rest_framework",

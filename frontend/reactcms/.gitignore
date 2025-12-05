@@ -24,3 +24,14 @@ dist-ssr
 *.sw?
 
 wiweeb labdemo.zip
+.env
+.env.local
+.env.*.local
+
+# Windsurf
+.windsurfrules
+.windsurf/
+
+# Testing
+coverage/
+.nyc_output/
